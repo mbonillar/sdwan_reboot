@@ -11,7 +11,7 @@
       run_once: true
 
     - name: Issue Reboot Command
-      ios_config:
-        commands: "username corpcw privilege 15 secret {{ local_password }}"
-        save_when: modified
-      ignore_errors: True
+      ios_command:
+        commands: reload
+        prompt: "[P|p]roceed with reload\? \[confirm\]"
+        answer: "y"
