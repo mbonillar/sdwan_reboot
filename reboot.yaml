@@ -1,0 +1,17 @@
+---
+- name: Reboot SDWAN Devices
+  hosts: sdwan
+  gather_facts: false
+  serial: 10
+
+  tasks:
+    - name: Disabling BMNs SSH timeout
+      shell: unset TMOUT
+      delegate_to: localhost
+      run_once: true
+
+    - name: Issue Reboot Command
+      ios_config:
+        commands: "username corpcw privilege 15 secret {{ local_password }}"
+        save_when: modified
+      ignore_errors: True
