@@ -5,13 +5,9 @@
   serial: 10
 
   tasks:
-    - name: Disabling BMNs SSH timeout
-      shell: unset TMOUT
-      delegate_to: localhost
-      run_once: true
-
     - name: Issue Reboot Command
       ios_command:
-        commands: reload
-        prompt: "[P|p]roceed with reload\? \[confirm\]"
-        answer: "y"
+        commands:
+          - command: reload
+            prompt: "[confirm]"
+            answer: "y"

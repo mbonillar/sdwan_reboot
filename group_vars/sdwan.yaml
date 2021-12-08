@@ -2,12 +2,11 @@
 ansible_connection: network_cli
 ansible_network_os: ios
 ansible_user: "admin"
-ansible_password: "cisco"
+ansible_password: "admin"
 ansible_become: yes
 ansible_become_method: enable
-ansible_become_password: "cisco"
-ansible_command_timeout: 14400
-local_password:
-# ansible_python_interpreter: "/opt/bmn/lib/python3_bmn_network_venv/bin/python3"
-ansible_python_interpreter: /Users/migboni/.pyenv/versions/venv_ansible/bin/python3.9
-
+ansible_become_password: "admin"
+# interpreter at BMN
+ansible_python_interpreter: "/opt/bmn/lib/python3_bmn_network_venv/bin/python3"
+# interpreter in dev
+#  ansible_python_interpreter: /Users/migboni/.pyenv/versions/venv_ansible/bin/python3.9
